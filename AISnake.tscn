@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvw2q8k7hxmn4"]
+
+[ext_resource type="Script" path="res://AISnake.gd" id="1_ai"]
+
+[node name="AISnake" type="Node2D"]
+script = ExtResource("1_ai")]

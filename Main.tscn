@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6x7g8ynslmkd"]
+
+[ext_resource type="Script" path="res://Main.gd" id="1_main"]
+[ext_resource type="Script" path="res://AISnake.gd" id="2_ai_snake"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="MoveTimer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
+
+[node name="GameArea" type="Node2D" parent="."]
+position = Vector2(40, 40)
+
+[node name="Background" type="ColorRect" parent="GameArea"]
+offset_right = 560
+offset_bottom = 560
+color = Color(0.121569, 0.121569, 0.121569, 1)
+
+[node name="Snake" type="Node2D" parent="GameArea"]
+
+[node name="AISnake" type="Node2D" parent="GameArea"]
+script = ExtResource("2_ai_snake")
+
+[node name="Food" type="ColorRect" parent="GameArea"]
+custom_minimum_size = Vector2(20, 20)
+offset_right = 20
+offset_bottom = 20
+color = Color(1, 0, 0, 1)
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Score" type="Label" parent="UI"]
+offset_left = 40
+offset_top = 10
+offset_right = 200
+offset_bottom = 36
+text = "Score: 0"
+
+[node name="Level" type="Label" parent="UI"]
+offset_left = 200
+offset_top = 10
+offset_right = 360
+offset_bottom = 36
+text = "Level: 1"
+
+[node name="FoodCount" type="Label" parent="UI"]
+offset_left = 360
+offset_top = 10
+offset_right = 520
+offset_bottom = 36
+text = "Food: 0/5"
+
+[node name="PowerUpStatus" type="Label" parent="UI"]
+offset_left = 40
+offset_top = 36
+offset_right = 200
+offset_bottom = 62
+theme_override_font_sizes/font_size = 12
